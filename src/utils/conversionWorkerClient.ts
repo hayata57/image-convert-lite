@@ -133,7 +133,3 @@ export async function convertImageViaWorker(
     }
   });
 }
-
-export function isConversionWorkerEnabled(): boolean {
-  return canUseConversionWorker();
-}

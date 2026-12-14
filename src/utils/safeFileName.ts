@@ -49,28 +49,3 @@ export function resolveDownloadFileName(
     usedFallback: true,
   };
 }
-
-export function resolveDownloadZipPath(
-  preferredPath: string,
-  fallbackIndex: number,
-): { zipPath: string; downloadName: string; usedFallback: boolean } {
-  const normalized = sanitizeOutputPath(preferredPath);
-
-  if (isValidDownloadFileName(normalized)) {
-    return {
-      zipPath: normalized,
-      downloadName: normalized.split('/').pop() ?? normalized,
-      usedFallback: false,
-    };
-  }
-
-  const basename = normalized.split('/').pop() ?? '';
-  const extension = getFileExtension(basename) || 'jpg';
-  const fallbackName = createFallbackFileName(fallbackIndex, extension);
-
-  return {
-    zipPath: fallbackName,
-    downloadName: fallbackName,
-    usedFallback: false,
-  };
-}

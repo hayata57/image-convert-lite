@@ -50,26 +50,3 @@ export function getPathBasename(filePath: string): string {
   const lastSlash = normalized.lastIndexOf('/');
   return lastSlash >= 0 ? normalized.slice(lastSlash + 1) : normalized;
 }
-
-export function resolveUniqueBasename(
-  desiredName: string,
-  usedNames: Set<string>,
-): string {
-  if (!usedNames.has(desiredName)) {
-    usedNames.add(desiredName);
-    return desiredName;
-  }
-
-  const baseName = getBaseName(desiredName);
-  const extension = getFileExtension(desiredName);
-
-  let counter = 2;
-  while (true) {
-    const candidate = `${baseName}_${counter}.${extension}`;
-    if (!usedNames.has(candidate)) {
-      usedNames.add(candidate);
-      return candidate;
-    }
-    counter += 1;
-  }
-}

@@ -33,9 +33,9 @@
 - 変換処理は Web Worker 経路を優先し、`createImageBitmap` → `OffscreenCanvas` → `convertToBlob` で実行します
 - ICO は Chrome / Edge でデコード可能な単純なアイコンを対象とします（複雑なマルチサイズ ICO は環境により失敗する場合があります）
 
-## Cloudflare Pages への公開
+## Cloudflare Workers への公開
 
-Cloudflare Pages 向けの設定値と手順は [DEPLOY.md](./DEPLOY.md) を参照してください。
+Cloudflare Workers Static Assets 向けの設定値と手順は [DEPLOY.md](./DEPLOY.md) を参照してください。
 
 ## 処理画面の共通Chrome
 
@@ -47,7 +47,7 @@ validatorやworkflowの変更は通常PRでは拒否し、理由・レビュー�
 
 ## 必要環境
 
-- [Node.js](https://nodejs.org/) 18 以上（**LTS 版を推奨**）
+- [Node.js](https://nodejs.org/) 20.19 以上（**LTS 版を推奨**）
 - npm（Node.js に同梱）
 
 ## 初心者向けの起動手順
