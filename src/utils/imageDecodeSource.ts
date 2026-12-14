@@ -89,7 +89,3 @@ export async function decodeImageFromFile(file: File): Promise<DecodedImageSourc
 
   return decodeWithHtmlImage(file);
 }
-
-export function formatDecodeMethodLabel(method: DecodeMethod): string {
-  return method === 'image-bitmap' ? 'imageBitmap' : 'htmlImage';
-}

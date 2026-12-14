@@ -6,15 +6,6 @@ export function releaseCanvas(canvas: HTMLCanvasElement): void {
   canvas.height = 0;
 }
 
-export function releaseCanvasAndImage(
-  canvas: HTMLCanvasElement,
-  image: HTMLImageElement,
-): void {
-  releaseCanvas(canvas);
-  image.src = '';
-  image.removeAttribute('src');
-}
-
 export function releaseImageElement(image: HTMLImageElement): void {
   image.src = '';
   image.removeAttribute('src');

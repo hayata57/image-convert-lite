@@ -1,6 +1,6 @@
-# Cloudflare Pages デプロイ手順
+# Cloudflare Workers Static Assets への公開
 
-Image Convert Lite を Cloudflare Pages に公開するための設定メモです。
+本番は https://image.sakutio.com/ です。公開対象とルーティングは `wrangler.toml` で確認します。
 
 ## 前提
 
@@ -8,25 +8,12 @@ Image Convert Lite を Cloudflare Pages に公開するための設定メモで�
 - ビルド成果物は静的ファイルのみ（`dist/`）
 - Web Worker は Vite ビルド時に別チャンクとして `dist/assets/` に出力されます
 
-## Cloudflare Pages 設定
-
-| 項目 | 値 |
-|------|-----|
-| **Framework preset** | `Vite`（なければ `None`） |
-| **Build command** | `npm run build` |
-| **Build output directory** | `dist` |
-| **Root directory** | リポジトリ直下（`package.json` がある場所） |
-| **Environment variables** | なし |
-
-### Node.js バージョン
-
-Cloudflare Pages のビルド環境で Node.js 18 以上が使えることを確認してください。  
-必要に応じて環境変数 `NODE_VERSION` に `20` などを指定できます。
-
 ## ローカルでの本番確認
 
+リポジトリ直下で Node.js 20.19 以上の LTS 版を使用します。
+
 ```bash
-npm install
+npm ci
 npm run build
 npm run preview
 ```
@@ -54,13 +41,6 @@ not_found_handling = "single-page-application"
 `/* → /index.html` 形式の `public/_redirects` 包括ルールは、Workers 側の検証で
 デプロイ失敗や意図しないリダイレクトの原因になることがあるため使用していません。
 
-## 参考：package.json scripts
+## ビルドの確認箇所
 
-```json
-{
-  "build": "tsc -b && vite build",
-  "preview": "vite preview"
-}
-```
-
-`npm run build` は TypeScript の型チェックの後に Vite 本番ビルドを実行し、出力先は `dist/` です。
+`package.json` の prebuild で共通ヘッダー・フッターを検証します。build では型チェック、Vite ビルド、静的ページへの共通部品の組み込みを順に実行します。

@@ -123,13 +123,3 @@ export async function createImageItemFromFile(
   };
 
 }
-
-
-
-export function revokeImageItemPreview(item: ImageItem): void {
-
-  trackRevokeObjectURL(item.previewUrl);
-
-}
-
-

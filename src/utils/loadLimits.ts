@@ -51,7 +51,3 @@ export function buildLoadLimitSkipMessages(result: LoadLimitResult): string[] {
 
   return messages;
 }
-
-export function getRemainingFileSlots(currentItemCount: number): number {
-  return Math.max(0, MAX_FILES - currentItemCount);
-}
